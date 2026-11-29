@@ -58,15 +58,13 @@ task-start / task-resume
    domain workflow. Keep long-running operations and external waits inside the
    current phase until they produce a decisive result or a recorded blocker.
 4. **Close the phase in order.** Do not advance until all five actions complete:
-   1. Establish what the closeout must prove from the phase outcome and exit
-      criteria, the items its Verification names, its contribution to the task
-      goal, accepted requirements and design, and affected behavior,
-      interfaces, failure, and recovery paths. Turn these into concrete
-      behavior and quality claims.
-   2. Use `review-code` on the phase's session delta or semantic scope and fix
-      authorized, evidence-backed issues against those claims. Also simplify
-      avoidable complexity, duplicate responsibility, temporary paths, or
-      compounding coupling introduced or exposed by the phase. Do not expand
+   1. Establish the closeout claims from the phase outcome, its exit criteria,
+      and the items its Verification names. Affected behavior, interfaces,
+      failure, and recovery paths inform those items; they do not add acceptance
+      items during closeout.
+   2. Use `review-code` on the phase's session delta or semantic scope. Also
+      simplify avoidable complexity, duplicate responsibility, temporary paths,
+      or compounding coupling introduced or exposed by the phase. Do not expand
       closeout into speculative refactoring or unmeasured performance work.
    3. Use `cleanup-project-residue` for obsolete source, maintained assets or
       current guidance within the phase boundary. For execution outputs or Git
@@ -76,9 +74,9 @@ task-start / task-resume
       assigned workspaces and required outputs, and leave workspace retirement
       to authorized coordination.
    4. Run decisive checks on the final result. Each must directly support a
-      closeout claim; resolve or record any remaining failed or inconclusive
-      check, finding, residue, or blocker without advancing the phase, except as
-      the phase-closing rule in `dev-docs/AGENTS.md` allows.
+      closeout claim. Resolve a failed or inconclusive check of a closeout claim
+      before advancing, except as the phase-closing rule in `dev-docs/AGENTS.md`
+      allows. Record every other finding.
    5. Use `task-sync` to checkpoint repository reality and move to the next
       phase only after the closeout is verified.
 5. **Route and recover.** Repeat from the next phase; if evidence changes the route, return to

@@ -63,6 +63,7 @@ Tell Codex:
 - That it must preserve unrelated user changes.
 - That it must not commit, push, deploy, or edit global config.
 - Which verification commands to run, or to explain why they were skipped.
+- To judge completion only against the acceptance criteria and verification checks written in the prompt. Any other finding is residual: report it, and it does not fail the task.
 - To write a concise final report with files changed, verification, and unresolved questions.
 
 Keep each Codex run coherent. Let Codex complete related implementation work end to end; split independent scopes when doing so improves isolation or verification. Ask the user only when choosing a boundary would change the requested outcome.
@@ -88,6 +89,7 @@ Constraints:
 - Preserve unrelated user changes.
 - Do not commit, push, deploy, or edit global config.
 - Follow existing component and test patterns.
+- Judge completion only against the acceptance criteria and verification above. List any other finding as residual and do not treat it as failure.
 
 Verification:
 - Run the focused component tests if available.
@@ -102,7 +104,7 @@ Report:
 
 ## Review After Codex
 
-Always inspect `git status` and Codex's diff before telling the user the work is done, and run proportionate verification yourself. When a bounded defect or failed check is attributable to Codex's changes, correct it directly or provide a follow-up containing the new evidence, then rerun the relevant verification. Continue while each iteration makes progress; stop when the same failure recurs, requirements are ambiguous, required access or dependencies are unavailable, or Codex changes cannot be separated safely from user work.
+Always inspect `git status` and Codex's diff before telling the user the work is done, and run proportionate verification yourself. When Codex's changes leave an acceptance criterion in the prompt failing, correct it directly or send a follow-up that contains the new evidence and those same criteria, then rerun the relevant verification. Stop when that same failure recurs, requirements are ambiguous, required access or dependencies are unavailable, or Codex changes cannot be separated safely from user work.
 
 Revert only Codex-created mistakes when you are sure they are not user changes. Remove unrelated Codex changes and continue when they can be separated safely; otherwise stop and report the diff summary.
 

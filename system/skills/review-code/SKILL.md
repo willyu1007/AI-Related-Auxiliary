@@ -62,9 +62,9 @@ The current agent always continues this skill.
   review, does not complete this comparison.
 - **Repository fit** — separately judge relevant contracts and established
   conventions; passing one dimension does not excuse failing the other.
-- **Fixing** — when changes are authorized, fix evidence-backed issues with
-  clear, in-scope corrections as they are found and verify them; otherwise
-  report only.
+- **Fixing** — when changes are authorized, fix each Must fix finding and
+  verify the correction. Record every other evidence-backed finding as
+  unresolved. When changes are not authorized, report only.
 - **Leave unresolved** — do not guess when a fix requires a material decision,
   exceeds the authorized scope, or lacks enough evidence.
 

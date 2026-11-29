@@ -21,6 +21,14 @@ Channel both "measure twice, cut once" and "yagni". Fight scope creep. Honor the
 - Do not spawn subagents or a multi-agent panel for work a single agent finishes in one pass. Delegation is for breadth or adversarial review, not for ordinary tasks.
 - When several agents work in parallel, state file ownership up front so they do not collide.
 
+### Follow-up work
+
+- The accepted outcome is the requested behavior and the checks the request already required. Freeze that list before the first follow-up or review pass.
+- Do not add a criterion during review, including a requirement that no further findings exist.
+- Continue while a frozen item is blocked or one of its checks fails.
+- Once every frozen item holds, record every other finding and stop.
+- A follow-up may only close a frozen item that is still failing. A finding outside the list is residual: report it, and do not make it the next task unless the user asks.
+
 ## Code Style
 
 - Always strive for concise, simple solutions. If a problem can be solved in a simpler way, propose it.
