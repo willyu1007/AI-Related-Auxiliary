@@ -130,8 +130,10 @@ Mark a task `done` only when all three claims hold at the task boundary:
   material defect, unresolved review finding, temporary instrumentation, or residue contradicts
   the accepted outcome or repository conventions. Where a finalized interface exists — the latest
   interface the user accepted for this work — the running client matches it, including every state
-  it specifies, unless the user has accepted a difference. A code reading or a mock rebuilt from
-  that code does not pass it.
+  it specifies, unless the user has accepted a difference. Where an accepted committed UI baseline
+  exists for a changed surface or shared UI it renders, regression against that authoritative
+  baseline holds on a client whose build `HEAD`s match the reviewed checkouts. A code reading, a
+  stale worktree copy, or a mock rebuilt from that code does not pass either check.
 - **Semantic convergence** — Code, interfaces, configuration, documentation, the task bundle, and
   the project hub agree on the accepted result; no unintended parallel old/new paths, duplicated
   behavior, or competing authority remains.

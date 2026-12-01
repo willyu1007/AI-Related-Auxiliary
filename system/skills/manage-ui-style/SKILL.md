@@ -1,6 +1,6 @@
 ---
 name: manage-ui-style
-description: Use when designing or changing UI, grounding it in actual user tasks, aligning it with a project's visual system, capturing reusable style decisions, or auditing visual drift.
+description: Use when designing or changing UI, grounding it in actual user tasks, aligning it with a project's visual system, capturing reusable style decisions or surface baselines, or auditing visual drift.
 ---
 
 # Manage UI Style
@@ -37,7 +37,13 @@ Resolve visual decisions in this order:
 
 Inspect the nearby UI and the shared style sources it uses. Prefer an explicit
 current contract over accidental local usage, and consumed project patterns over
-stale or unconnected documentation. Surface material conflicts instead of silently
+stale or unconnected documentation. In multi-worktree repositories, resolve
+active surface contracts, baselines, and shared UI sources from the
+authoritative checkout (the repository's default branch — newer of local and
+remote tracking branch — plus this task's accepted delta); if that default
+branch has updated a surface contract, accepted baseline, or shared UI package
+since this branch's merge base, sync first instead of mocking or implementing
+against a stale worktree copy. Surface material conflicts instead of silently
 creating another convention. Visual authority does not waive accessibility,
 platform behavior, or interaction correctness. Do not copy the house rubric into
 the project.
@@ -110,7 +116,8 @@ leaves those decisions unchanged is trivial.
   switching code from production work. If the change touches a statically
   indexed instance-key map with no `*.style-reachability.json` beside its
   source, write one there. Do not register token scales, public design-system
-  vocabularies, or dynamically indexed maps. Run this directory's
+  vocabularies, or dynamically indexed maps, and never use
+  `*.style-reachability.json` as a token baseline. Run this directory's
   `scripts/lint-style-key-reachability.mjs` with `--repo-root` set to
   `<repo-root>`. Delete unread keys it reports for this change; add a
   `knownOrphans` entry only for unread keys that predate the registration.
@@ -126,9 +133,27 @@ leaves those decisions unchanged is trivial.
   pattern one consumed owner; documentation alone does not make a decision part of
   the visual system.
 
-- **Record the context:** Extend the project's existing design record. If none
-  exists, create the smallest project-appropriate record that captures intent,
-  authoritative sources, rationale, exemplar pointers, and any accepted deviations.
+- **Promote the surface baseline (explicit acceptance only):** Promote only on a
+  **clean committed tree** after explicit user acceptance or passing visual QA
+  against the finalized interface; never write dirty-worktree measurements back
+  into a baseline. Update the surface's own contract file (for example under
+  `<repo-root>/docs/context/ui/`) with:
+  - **Header:** record repository, commit, token-source commit or installed
+    version, route, viewport, state, theme, and locale (never a desktop path,
+    directory slug, or worktree path).
+  - **Page facts:** record high-signal structure, layout, typography/color
+    roles, component states, and required interactions.
+  - **Token usage:** record key semantic role bindings; leave raw-value
+    enforcement to project linters and token definitions to the existing visual
+    contract.
+  Keep committed surface baselines separate from per-run review or verification
+  logs.
+
+- **Record the context:** Extend the project's existing design record (including
+  a minimal cross-repo representative route list when a host consumes shared UI
+  packages). If none exists, create the smallest project-appropriate record that
+  captures intent, authoritative sources, rationale, exemplar pointers, and any
+  accepted deviations.
 
 - **Bound the change:** State what later work should inherit and any material gaps.
   Do not backfill unrelated UI or expand the record merely to make it comprehensive.

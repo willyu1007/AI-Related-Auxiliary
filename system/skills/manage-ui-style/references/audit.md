@@ -31,8 +31,10 @@ violations and supported consistency observations rather than preferences as dri
   style keys.
 - **Tokens, scales, and themes:** Compare declared scales with real usage, then trace
   `source declaration → generated value → styling-layer mapping → real call site`.
-  Check the reverse path for values synthesized outside the source and themes expected
-  to be active but lacking an activation path.
+  Judge a worktree against the accepted token definition its own build depends
+  on, not unaccepted token edits in another worktree. Check the reverse path for
+  values synthesized outside the source and themes expected to be active but
+  lacking an activation path.
 - **Accessibility, interaction, and motion:** Exercise the affected behavior or inspect
   its rendered semantics and runtime state. Calculate contrast from foreground and
   background pairs actually used together.

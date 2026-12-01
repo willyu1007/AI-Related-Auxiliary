@@ -13,7 +13,7 @@ system/          # 库本身：跟着人走的全局层
   skills/        #   所有 Skill，一层平铺（发现只扫这一层）
     <skill>/
       SKILL.md
-      assets/ examples/ references/ templates/  # 按需存在，只服务该技能
+      assets/ examples/ references/ scripts/ templates/  # 按需存在，只服务该技能
   resources/     #   多个 Skill 共用的系统设施
     task-governance/
       install.mjs
@@ -75,13 +75,13 @@ checks/          # 本仓库自己的校验，不是分发物
 | [html-communication](system/skills/html-communication/SKILL.md) | 把计划、报告、比较或 UI mock 交付为便携、无脚本的 HTML 工作文档 |
 | [research](system/skills/research/SKILL.md) | 对需要多来源、时效性或可追溯引用的外部问题做有界调查，并返回可由调用方消费的证据结论 |
 | [review-code](system/skills/review-code/SKILL.md) | 直接审查代码：圈定范围、对齐审查意图，在已授权时边审边修，并报告已修复与未解决问题 |
-| [review-ui-visual](system/skills/review-ui-visual/SKILL.md) | 用户点名时对照定稿做视觉 QA，并在有运行基线时做视觉回归；只出判定与差异页，不实施修复 |
+| [review-ui-visual](system/skills/review-ui-visual/SKILL.md) | 用户点名时对照权威定稿做视觉 QA，并按三层已提交文本基线核对运行构建与跨工作树视觉回归；只出判定与仓外差异页，不实施修复也不自动升基线 |
 | [sync-db-from-prisma](system/skills/sync-db-from-prisma/SKILL.md) | Prisma repo→DB migration 闸门：预览、单独的 apply 批准、按环境应用、验证 |
 | [manage-llm-config](system/skills/manage-llm-config/SKILL.md) | 集中管理 agent/workflow 的模型、参数、Prompt 与 Provider 配置；通过共享加载器读取 `.ai/llm` |
 | [debug-mode](system/skills/debug-mode/SKILL.md) | 根因不明故障的证据循环：准确症状信号、可证伪假设、授权修复、原始复现验证与自动清理 |
 | [acceptance-campaign](system/skills/acceptance-campaign/SKILL.md) | 在单条车道上推进大范围验收、回归或发布前的测试与修复：统筹派发有界单元（设备批次、修复、车道运维、集成），分流发现，记录用户裁定与交接包，按轮判定，并由 progress.md 生成进度页 |
 | [sensitive-ops](system/skills/sensitive-ops/SKILL.md) | 管理项目级敏感运维上下文及 MFA、OAuth、认证 UI、实体设备等用户绑定步骤；默认使用 `~/Documents/LLM/sensitive-ops.md`（可指定其他私密文档）让用户直接补齐，仅在明确要求时生成可恢复 shell helper |
-| [manage-ui-style](system/skills/manage-ui-style/SKILL.md) | 继承、探索并沉淀项目 UI 风格，在需要时审计和修复视觉漂移 |
+| [manage-ui-style](system/skills/manage-ui-style/SKILL.md) | 继承、探索并沉淀项目 UI 风格与表面文本基线，在需要时审计和修复视觉漂移 |
 | [cleanup-project-residue](system/skills/cleanup-project-residue/SKILL.md) | 清理仓库残留，或在已批准的替换中迁完调用方、退役旧源码及旧上下文；不另建 legacy 参考轨，核对真实消费者、保留依据和当前入口后收口 |
 | [workspace-lifecycle](system/skills/workspace-lifecycle/SKILL.md) | `will` 档：开发时整理自身中间产物；会话归档或安全迁移交还后退役任务分支与工作树，统筹清理也须核实交还；保留默认分支、集成目标和进行中的工作空间 |
 | [prune-tests](system/skills/prune-tests/SKILL.md) | 仅应用户明确请求，围绕已对齐的长期核心精简测试与专用设施，同步覆盖声明和 pin，并报告实际执行与维护成本变化 |
