@@ -1,61 +1,37 @@
 # Screen-recording tutorials
 
-Use for videos teaching software operations through actual screen capture.
-Apply only the requested stages; do not require a fresh recording when the user
-has supplied usable footage.
+## Prepare new captures
 
-## Establish what can be demonstrated
+- Reuse supplied footage when usable. For new captures, record the source
+  revision, runtime build, environment and role; confirm the running app's
+  navigation and target feature.
+- Walk the intended flow. Mark scenes as complete, partial or blocked in the
+  script; bound narration to what can actually be demonstrated.
+- Use isolated demo data and identified synthetic media.
+- If unexpected device input appears, pause capture and coordinate ownership.
 
-- Freeze the relevant release/source revision, runtime build, role and demo
-  environment. A simulator's name or a Git checkout alone does not identify the
-  running app. Confirm its navigation and target feature; if the baseline
-  changes, check the affected scenes rather than restarting unrelated work.
-- Walk through the intended workflow before finalizing its script. Mark each
-  feature as demonstrable end to end, demonstrable to a specific boundary, or
-  unavailable. Explain that boundary; do not narrate an unrecorded successful
-  save, publication or notification.
-- Prefer isolated demo data and identified synthetic media. Preserve the user's
-  accounts, existing app data and permissions. Recording work does not itself
-  authorize product fixes, deployments, credential creation or database changes;
-  necessary setup follows existing project authorization.
-- Check whether another person or process controls the device. Coordinate
-  ownership when unexpected input appears instead of fighting for focus.
+## Capture actions and results
 
-## Script and capture
+- Keep the viewport consistent. Let the UI settle around each action; exclude
+  loading openings, debugging overlays and unrelated private content.
+- Record the starting state, action and resulting saved/published state.
+  Reopen saved content when needed to verify persistence.
+- When only a menu is shown, stop the explanation at that menu. Record screenshot
+  supplements in the edit manifest instead of presenting them as live actions.
 
-- Organize around the viewer's task and role. Introduce the starting state,
-  demonstrate the meaningful action, then show its result. Budget chapters to
-  the agreed total duration; do not impose a universal video length.
-- Capture readable UI at a consistent viewport and hide unrelated private
-  content. Record sections with a short settle before and after actions. Avoid
-  loading screens as openings and debugging overlays in takes.
-- For save/publish claims, capture the result, reopening it when useful. A button
-  click or request acknowledgement alone may not prove the outcome.
-- Stills can explain a missed picker state or summarize a secondary screen.
-  Identify them in the edit record; do not turn them into apparent live
-  interactions. A menu-only demonstration remains a menu-only claim.
+## Edit captures
 
-## Edit with reliable timing
-
-Some simulator recordings have sparse variable frame timestamps. Fast input
-seeking can land on misleading frames even when contact-sheet thumbnails look
-plausible. When this occurs, first make a constant-frame-rate editing proxy and
-use its timeline for cuts. Preserve the original for recovery.
-
-For example, adapt frame rate and dimensions to the production:
+- If simulator VFR footage seeks to the wrong frames, create a constant-frame-rate
+  proxy before cutting. Use the proxy timeline and verify actual cut boundaries;
+  keep the original for recovery.
+- For silent captures with separate narration, adapt the frame rate and dimensions:
 
 ```sh
 ffmpeg -i raw.mp4 -vf "fps=30,scale=-2:920,setsar=1" -an -c:v libx264 -crf 20 proxy.mp4
 ```
 
-This example drops audio: use it only for silent captures with separate
-narration. Retain and synchronize source audio when needed. Recheck actual cut
-boundaries; a contact-sheet cell is not an exact timestamp.
-
-- Match narration to visible actions and allow time to understand the result.
-  Trim idle waits without cutting the evidence of completion.
-- Align subtitles to final narration. Correct provider transcription homophones
-  against the script while preserving verified speech timing.
-- Review rendered openings, menu states, saves, recovery examples and endings.
-  Separate local demonstration evidence from release or real-device acceptance;
-  do not claim delivery to recipients or notifications from a local saved draft.
+- When source audio is needed, retain and synchronize it instead of using `-an`.
+- Correct transcription homophones against the script while preserving verified
+  speech timing.
+- Check menu, save and recovery scenes against their claimed results. Identify
+  local demonstrations separately from release or real-device acceptance.
