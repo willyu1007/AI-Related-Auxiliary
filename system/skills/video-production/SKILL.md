@@ -24,18 +24,22 @@ For software screen-recording tutorials, read
 
 - Prepare one representative scene; check framing, readable text and sound
   before batch production.
-- Reuse approved narration settings. Otherwise default to Chinese narration with
-  Aliyun Bailian (DashScope) TTS; honor explicit language, provider and voice choices.
+- Default to Chinese narration with Aliyun Bailian (DashScope) TTS. Honor explicit
+  language, provider and voice choices; reuse an approved voice when available.
+- Default Chinese narration to 1.25× speed; honor explicit speed choices. Set the
+  synthesis speed when supported; otherwise time-stretch the audio to the target
+  speed while preserving pitch.
 - Locate the applicable account's DashScope credential source in the user's private
   operations document. Follow its account/region and injection instructions to load
   `DASHSCOPE_API_KEY` at runtime; keep key values out of scripts, logs and deliverables.
   If credentials or TTS access are unresolved, report the specific gap before
   batch synthesis.
-- Check cost and review a short voice sample when no applicable sample is approved.
-- Synthesize complete thought groups and preserve natural pauses. Meet the
-  duration by trimming repetition before increasing narration speed.
-- Align captions to final speech timing; use the correct script text and keep
-  important visuals unobscured.
+- Check cost; review a short sample at the chosen speed when no applicable sample
+  is approved.
+- Synthesize complete thought groups and preserve natural pauses. Trim repetition
+  to meet the target duration.
+- Align captions and shot timing to the final audio. Use the correct script text;
+  leave time to read key actions and results, and keep them unobscured.
 - Remove idle waits while retaining meaningful actions and results. Label stills,
   mockups or generated visuals when they could be mistaken for real evidence.
 
