@@ -47,7 +47,7 @@ checks/          # 本仓库自己的校验，不是分发物
 
 技能发现只扫 `system/skills/` 的第一层，所以那一层保持平铺，不要建分组子目录。
 
-## system/ —— 36 个技能
+## system/ —— 37 个技能
 
 任务治理的八个技能按实际操作划分；其中 `goal-mode` 串联同一 Goal 运行内的长任务主线，其余每个对应工作流程里的一个时刻。主线是 `start → plan → implementation`；新证据推翻路线时回到 plan，实施检查点通过 `sync → resume` 走仓库跨越时间，`handoff → 新会话` 则通过对话完成普通任务的零间隔交接。
 
@@ -62,7 +62,7 @@ checks/          # 本仓库自己的校验，不是分发物
 | [project-status](system/skills/project-status/SKILL.md) | 一项或多项任务及项目 hub 的只读状态、归档就绪度与一致性审查 | 仓库 |
 | [goal-mode](system/skills/goal-mode/SKILL.md) | 在同一 Goal 运行内串联 start、planning、分阶段执行、checkpoint、恢复与完成契约 | 仓库 + 对话 |
 
-另有 28 个与任务治理无关的技能：
+另有 29 个与任务治理无关的技能：
 
 | Skill | 用途 |
 |---|---|
@@ -73,6 +73,7 @@ checks/          # 本仓库自己的校验，不是分发物
 | [codex-implementation](system/skills/codex-implementation/SKILL.md) | 把已明确的行为或设计交给 Codex CLI 实施，并保留调用方的范围、审查和交付责任 |
 | [codex-review](system/skills/codex-review/SKILL.md) | 使用 Codex CLI 审查实施计划或代码改动，并按产出模型确定主审或补充审查角色 |
 | [html-communication](system/skills/html-communication/SKILL.md) | 把计划、报告、比较或 UI mock 交付为便携、无脚本的 HTML 工作文档 |
+| [video-production](system/skills/video-production/SKILL.md) | `will` 档，仅用户点名时启用；按需完成通用视频的脚本、素材、录制、配音、字幕与剪辑交付，录屏教学方法按需读 reference |
 | [research](system/skills/research/SKILL.md) | 对需要多来源、时效性或可追溯引用的外部问题做有界调查，并返回可由调用方消费的证据结论 |
 | [review-code](system/skills/review-code/SKILL.md) | 直接审查代码：圈定范围、对齐审查意图，在已授权时边审边修，并报告已修复与未解决问题 |
 | [review-ui-visual](system/skills/review-ui-visual/SKILL.md) | 用户点名时对照权威定稿做视觉 QA，并按三层已提交文本基线核对运行构建与跨工作树视觉回归；只出判定与仓外差异页，不实施修复也不自动升基线 |
@@ -99,7 +100,7 @@ checks/          # 本仓库自己的校验，不是分发物
 
 技能有两种触发方式，且同一个技能可以兼具：**用户点名**（响应用户的直接要求）与**模型自发**（工作途中识别时刻，用户没有要求这件事本身）。归属读各技能 description 的现行措辞即可，这里不维护花名册——那是会静默漂移的第二份副本。
 
-显式调用限制与执行授权分别读取。`agent-council`、`prune-tests`、`review-ui-visual` 只应由用户点名；已批准的实现替换可以触发源码与上下文退役，开发检查点也可以触发自身工作空间整理，但不能据此扩大删除、构建或远端操作的授权。另有些义务对应的时刻没有用户话语——没人会说“现在做个检查点”——这类技能由处境触发。
+显式调用限制与执行授权分别读取。`agent-council`、`prune-tests`、`review-ui-visual`、`video-production` 只应由用户点名；已批准的实现替换可以触发源码与上下文退役，开发检查点也可以触发自身工作空间整理，但不能据此扩大删除、构建或远端操作的授权。另有些义务对应的时刻没有用户话语——没人会说“现在做个检查点”——这类技能由处境触发。
 
 `system/` 是全局 Agent 配置的版本化镜像。默认安装 `general`；安装器把所选档位视为完整目标状态，会删除当前档位不包含的本库技能，而不是与原档位叠加共存。
 
@@ -107,7 +108,7 @@ checks/          # 本仓库自己的校验，不是分发物
 |---|---|---|
 | `minimal` | 基础档 | 治理主线以及 C++、PowerShell（仅 Windows）、review、research、tdd |
 | `general` | 包含 `minimal` | 增加日常调试、UI、HTML、清理、Codex 和 script-first 的 wizard |
-| `will` | 个人档：包含 `general` 的日常技能，但以 sensitive-ops 替换 wizard，且不装 C++、PowerShell 与两套 UML 图技能 | 另含 `agent-council`、write-prompt、Prisma、`.ai/llm`、`aliyun-ops`、`acceptance-campaign`、`release-handoff`、`review-ui-visual`、`workspace-lifecycle` |
+| `will` | 个人档：包含 `general` 的日常技能，但以 sensitive-ops 替换 wizard，且不装 C++、PowerShell 与两套 UML 图技能 | 另含 `agent-council`、write-prompt、Prisma、`.ai/llm`、`aliyun-ops`、`acceptance-campaign`、`release-handoff`、`review-ui-visual`、`workspace-lifecycle`、`video-production` |
 
 `wizard` 与 `sensitive-ops` 不会同时安装；`.codex` 在 `general` 和 `will` 下仍不安装三个 `codex-*` 技能；`.gemini` 不安装 `codex-computer-use`。`agent-council` 只装进 `~/.gemini`。`using-powershell` 只在 Windows（`win32`）安装，且从不进入 `will`；macOS / Linux 会跳过，并删掉目标里已有的副本。
 

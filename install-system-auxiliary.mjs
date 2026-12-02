@@ -100,6 +100,7 @@ export const SKILL_TIER = {
   'release-handoff': 'will',
   'review-ui-visual': 'will',
   'workspace-lifecycle': 'will',
+  'video-production': 'will',
 };
 
 /** A profile may replace or omit skills from the ranks it otherwise includes. */

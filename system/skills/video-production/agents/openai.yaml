@@ -1,0 +1,5 @@
+interface:
+  display_name: "Video production"
+  short_description: "手动触发的视频制作：脚本、素材、录制、配音、字幕、剪辑与成片交付"
+policy:
+  allow_implicit_invocation: false
