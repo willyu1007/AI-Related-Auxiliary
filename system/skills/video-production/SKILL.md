@@ -24,9 +24,14 @@ For software screen-recording tutorials, read
 
 - Prepare one representative scene; check framing, readable text and sound
   before batch production.
-- Reuse an approved narration provider and voice. If none is specified, prefer
-  Aliyun after checking access and cost. Review a short voice sample when no
-  applicable sample has been approved.
+- Reuse approved narration settings. Otherwise default to Chinese narration with
+  Aliyun Bailian (DashScope) TTS; honor explicit language, provider and voice choices.
+- Locate the applicable account's DashScope credential source in the user's private
+  operations document. Follow its account/region and injection instructions to load
+  `DASHSCOPE_API_KEY` at runtime; keep key values out of scripts, logs and deliverables.
+  If credentials or TTS access are unresolved, report the specific gap before
+  batch synthesis.
+- Check cost and review a short voice sample when no applicable sample is approved.
 - Synthesize complete thought groups and preserve natural pauses. Meet the
   duration by trimming repetition before increasing narration speed.
 - Align captions to final speech timing; use the correct script text and keep
