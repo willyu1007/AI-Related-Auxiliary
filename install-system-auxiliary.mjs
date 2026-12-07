@@ -86,6 +86,7 @@ export const SKILL_TIER = {
   'uml-diagrams': 'general',
   'uml-diagrams-new': 'general',
   'manage-ui-style': 'general',
+  'modern-web-guidance': 'general',
   'goal-mode': 'general',
   'agent-council': 'will',
   'codex-implementation': 'general',
