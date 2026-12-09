@@ -10,7 +10,8 @@
  * - ~/.codex does not receive the codex-* skills (Codex does not delegate to itself).
  * - ~/.gemini does not receive codex-computer-use.
  * - agent-council installs only into ~/.gemini.
- * - Docs: AGENTS.md -> ~/.codex, ~/.cursor, and ~/.gemini; CLAUDE.md -> ~/.claude.
+ * - Docs: AGENTS.md -> ~/.codex and ~/.cursor; CLAUDE.md -> ~/.claude;
+ *   GEMINI.md -> ~/.gemini (removes obsolete ~/.gemini/AGENTS.md).
  * - ~/.gemini skills land in config/skills/ (Antigravity App + CLI personal path).
  * - An agent home that does not exist is skipped, never created.
  *
@@ -50,7 +51,8 @@ const AGENTS = [
     home: '.gemini',
     skillsDir: 'config/skills',
     skillFilter: (name) => agentReceivesSkill('.gemini', name),
-    docs: ['AGENTS.md'],
+    docs: ['GEMINI.md'],
+    obsoleteDocs: ['AGENTS.md'],
   },
 ];
 
@@ -309,7 +311,16 @@ function main() {
       fs.copyFileSync(path.join(DOCS_SRC, doc), path.join(homeDir, doc));
     }
 
+    const removedDocs = [];
+    for (const doc of agent.obsoleteDocs ?? []) {
+      const dest = path.join(homeDir, doc);
+      if (!fs.existsSync(dest)) continue;
+      fs.rmSync(dest, { force: true });
+      removedDocs.push(doc);
+    }
+
     const parts = [`profile: ${profile}`, `${selected.length} skills`, `docs: ${agent.docs.join(', ')}`];
+    if (removedDocs.length > 0) parts.push(`removed-docs: ${removedDocs.join(', ')}`);
     if (excluded.length > 0) parts.push(`excluded: ${excluded.join(', ')}`);
     if (hostSkipped.length > 0) parts.push(`host-skipped: ${hostSkipped.join(', ')}`);
     if (removed.length > 0) parts.push(`removed: ${removed.join(', ')}`);

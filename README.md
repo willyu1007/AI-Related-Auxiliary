@@ -21,7 +21,7 @@ system/          # 库本身：跟着人走的全局层
         .ai/project/                     # hub 契约与初始视图模板
         .ai/scripts/                     # 治理 CLI 与实现
         dev-docs/                        # 契约、目录骨架、开任务源模板
-  docs/          #   全局 Agent 指令（CLAUDE.md / AGENTS.md）
+  docs/          #   全局 Agent 指令（CLAUDE.md / AGENTS.md / GEMINI.md）
 checks/          # 本仓库自己的校验，不是分发物
   run.mjs
 ```
@@ -120,7 +120,7 @@ checks/          # 本仓库自己的校验，不是分发物
 ```bash
 # 从本仓库同步到全局：skills 按目录整体替换，当前档以外的本库技能会从目标删掉；
 # 默认 general；.codex 不装 codex-*；.gemini 不装 codex-computer-use；agent-council 只装 ~/.gemini
-# AGENTS.md 落 ~/.codex、~/.cursor、~/.gemini，CLAUDE.md 落 ~/.claude
+# AGENTS.md 落 ~/.codex、~/.cursor，CLAUDE.md 落 ~/.claude，GEMINI.md 落 ~/.gemini（并清理旧 ~/.gemini/AGENTS.md）
 # .gemini 的 skills 装到 ~/.gemini/config/skills/（Antigravity 官方个人路径）
 node install-system-auxiliary.mjs
 node install-system-auxiliary.mjs --profile minimal
@@ -149,9 +149,10 @@ cp -R ~/.claude/skills/. system/skills/
 cp -R ~/.claude/resources/. system/resources/
 cp ~/.claude/CLAUDE.md system/docs/CLAUDE.md
 cp ~/.codex/AGENTS.md system/docs/AGENTS.md
+cp ~/.gemini/GEMINI.md system/docs/GEMINI.md
 ```
 
-`AGENTS.md` 是 `CLAUDE.md` 去掉末尾"选模型"那一节 —— 那节讲的是怎么调度 Codex 和 Claude 子 agent，对读 `AGENTS.md` 的 Codex 自己没有意义。两份共有的部分必须逐字一致，`checks/run.mjs` 用前缀比对盯着：改了一边没改另一边，检查会红。
+`AGENTS.md` 是共享前缀，`CLAUDE.md` 与 `GEMINI.md` 均以 `AGENTS.md` 逐字开头，各自在末尾追加工具专属段落（如 Antigravity 的评审收敛边界）。`checks/run.mjs` 用前缀比对盯着三份文档：改了一边没改共享部分，检查会红。
 
 ## 校验
 
@@ -159,7 +160,7 @@ cp ~/.codex/AGENTS.md system/docs/AGENTS.md
 node checks/run.mjs
 ```
 
-这是轻量静态检查：扫描 `system/` 中的悬空脚本引用、机器绝对路径、技能间耦合、技能发现布局，以及两份全局文档的漂移。行为验证留给使用这些材料的目标仓库，不在这个纯储存仓库里维护复制出来的集成测试。
+这是轻量静态检查：扫描 `system/` 中的悬空脚本引用、机器绝对路径、技能间耦合、技能发现布局，以及三份全局文档的漂移。行为验证留给使用这些材料的目标仓库，不在这个纯储存仓库里维护复制出来的集成测试。
 
 `checks/` **不是分发物** —— 它校验这个库，`system/` 才是库本身。`install-task-governance.mjs` 只负责初始化目标仓库，不参与库内容校验。
 

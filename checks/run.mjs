@@ -99,16 +99,23 @@ function readTextOrNull(filePath) {
 function runStatic() {
   console.log(c.bold('\nStatic checks'));
 
-  // The two global instruction files land on different tools (~/.claude/CLAUDE.md and
-  // ~/.codex/AGENTS.md) and are copied verbatim, so everything they have in common is a second
-  // copy that drifts the moment one is edited alone. AGENTS.md is CLAUDE.md minus the Claude-only
-  // tail; enforcing the prefix is what makes a one-sided edit fail here instead of six weeks later.
+  // The global instruction files land on different tools (~/.claude/CLAUDE.md, ~/.codex/AGENTS.md,
+  // ~/.cursor/AGENTS.md, and ~/.gemini/GEMINI.md) and are copied verbatim, so everything they have
+  // in common is a second copy that drifts the moment one is edited alone. AGENTS.md is the shared
+  // prefix of both CLAUDE.md and GEMINI.md (each may append a tool-specific tail); enforcing the
+  // prefix makes a one-sided edit fail here instead of six weeks later.
   const claudeMd = readTextOrNull(path.join(DOCS_DIR, 'CLAUDE.md'));
   const agentsMd = readTextOrNull(path.join(DOCS_DIR, 'AGENTS.md'));
-  if (claudeMd === null || agentsMd === null) {
-    fail('docs-drift', 'system/docs/ must hold both CLAUDE.md and AGENTS.md');
-  } else if (!claudeMd.startsWith(agentsMd)) {
-    fail('docs-drift', 'system/docs/AGENTS.md is no longer a prefix of CLAUDE.md — their shared part drifted');
+  const geminiMd = readTextOrNull(path.join(DOCS_DIR, 'GEMINI.md'));
+  if (claudeMd === null || agentsMd === null || geminiMd === null) {
+    fail('docs-drift', 'system/docs/ must hold CLAUDE.md, AGENTS.md, and GEMINI.md');
+  } else {
+    if (!claudeMd.startsWith(agentsMd)) {
+      fail('docs-drift', 'system/docs/AGENTS.md is no longer a prefix of CLAUDE.md — their shared part drifted');
+    }
+    if (!geminiMd.startsWith(agentsMd)) {
+      fail('docs-drift', 'system/docs/AGENTS.md is no longer a prefix of GEMINI.md — their shared part drifted');
+    }
   }
 
   // Skills are global and live one level under system/skills/, because skill discovery only scans
