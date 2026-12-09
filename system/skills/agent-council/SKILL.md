@@ -10,16 +10,10 @@ disable-model-invocation: true
 Every non-Coordinator role is a separate run; never reuse a run across roles,
 even on the same model.
 
-- **ChatGPT (`gpt-*`)** — Codex CLI, not swarm:
-  `codex exec -C <repo-root> -m <model> -c model_reasoning_effort=xhigh -o <scratch>/<step>-<member>-r<n>.md`
-  (prompt via stdin, never after `-i`; `-s read-only` for council/reviewer,
-  `-s workspace-write` with `--add-dir` for extra repos, `-i <file>` for
-  screenshots). Continue with a new `codex exec`.
-- **Other models** — swarm, not Codex CLI: check `swarm` `models`/`status`,
-  spawn via `swarm` `add` (`workspace: "share"` for concurrent writers), and
-  continue with `post_message` (`@<name>`) + `swarm_wait`, not `send_message`.
-  Keep scores, plans, and peer findings in scratch files (pointers only on the
-  board), and land `share`/`branch` edits before `kill`.
+- **ChatGPT (`gpt-*`)** — Codex CLI (`xhigh`, `-s read-only` for council/reviewer,
+  `-s workspace-write` for writers, `-o <scratch>/<step>-<member>-r<n>.md`).
+- **Claude & Gemini models** — `swarm` (keep scores, plans, and peer findings in
+  scratch files; post pointers only on the board).
 - **Runtime verifier (UI/live targets)** — `browser` subagent (`send_message`),
   desktop and narrow/mobile viewports, full reload after server or
   linked-package restarts; inspect host-verified screenshots directly.
