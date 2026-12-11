@@ -67,6 +67,10 @@ When delivering a UI mock:
 
 - When the request focuses on a feature rather than the frame or an overall
   scheme, place it in its existing outer frame.
+- Before recreating existing UI in a proposed view, trace the target screen in the current
+  source to the leaf components, icon assets, and variants it actually renders in that state.
+  Use docs, prior mocks, and conversation summaries only to locate the implementation.
+  If source is unavailable, use a current capture and disclose any detail that remains unverified.
 - Follow the project's visual conventions and templates already in use.
 - If the user asks to break the current state, drop only what that request overrides.
 - Render the product, not a presentation about the product. Make the proposed UI the visual center
@@ -91,6 +95,10 @@ When delivering a UI mock:
   variants in the same document.
 - When annotations are requested, place them outside the product surface and keep them visually
   secondary to the UI.
+- Before delivery, inspect each proposed state rendered at its intended viewport. Compare reused
+  UI with the current capture when available or with the source details traced above. Fix
+  unintended visual differences, misalignment, and overflow. If rendering is unavailable,
+  disclose that the visual check was skipped.
 
 ## Artifact Lifecycle
 
