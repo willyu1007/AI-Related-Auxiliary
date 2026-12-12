@@ -26,9 +26,9 @@ unavailable/retired worker.
 - **Coordinator** — this session.
 - **Implementer** — this session by default; separate run only for a disjoint
   write track.
-- **Reviewer** — default `gpt-6.2-astra`; checks plans and diffs for
+- **Reviewer** — default `gpt-6.3-astra`; checks plans and diffs for
   implementation defects only, never pass lines.
-- **Council** — defaults `gpt-6.2-astra`, `gemini-4-neon-xhigh`,
+- **Council** — defaults `gpt-6.3-astra`, `gemini-4-neon-xhigh`,
   `claude-opus-5-5-high`.
 
 ## Charter

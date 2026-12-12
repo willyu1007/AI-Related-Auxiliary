@@ -12,9 +12,9 @@ The review must have a target: uncommitted changes, a base, a commit, or a named
 Set `MODEL` for the situation, then pass `--model "$MODEL"` as in the command below. Every review run uses `xhigh` reasoning effort.
 
 - Code review or cross-checking: `gpt-6.2-sol`
-- A plan or architecture document that needs a full-system view: `gpt-6.2-astra`
+- A plan or architecture document that needs a full-system view: `gpt-6.3-astra`
 - A deep investigation that reading the code cannot settle, within a bounded problem: `gpt-6.2-sol`
-- A deep investigation that has to hold a whole-system view: `gpt-6.2-astra`
+- A deep investigation that has to hold a whole-system view: `gpt-6.3-astra`
 
 ## Workflow
 
